@@ -1,8 +1,11 @@
-﻿using Order.Data;
-using Order.Model;
+﻿using Order.Model;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Order.Data;
+using Order.Model.DTOs;
+using Order.Model.DTOs.Requests;
+using Order.Model.DTOs.Responses;
 
 namespace Order.Service
 {
@@ -25,6 +28,30 @@ namespace Order.Service
         {
             var order = await _orderRepository.GetOrderByIdAsync(orderId);
             return order;
+        }
+
+        public async Task<IEnumerable<OrderSummary>> GetOrdersByStatusAsync(Guid statusId)
+        {
+            var orders = await _orderRepository.GetOrdersByStatusAsync(statusId);
+            return orders;
+        }
+
+        public async Task<UpdateOrderStatusResponse> UpdateOrderStatusAsync(Guid orderId, Guid statusId)
+        {
+            return await _orderRepository.UpdateOrderStatusAsync(orderId, statusId);
+        }
+
+
+
+        public async Task<CreateOrderResponse> CreateOrderAsync(CreateOrderRequest request)
+        {
+            var response = await _orderRepository.CreateOrderAsync(request);
+            return response;
+        }
+
+        public async Task<decimal> CalculateMonthlyProfit(int year, int month)
+        {
+            return await _orderRepository.CalculateMonthlyProfit(year, month);
         }
     }
 }

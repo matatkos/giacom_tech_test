@@ -20,7 +20,7 @@ namespace Order.Data
         public virtual DbSet<Entities.Order> Order { get; set; }
         public virtual DbSet<OrderItem> OrderItem { get; set; }
         public virtual DbSet<OrderProduct> OrderProduct { get; set; }
-        public virtual DbSet<OrderService> OrderService { get; set; }
+        public virtual DbSet<Entities.OrderService> OrderService { get; set; }
         public virtual DbSet<OrderStatus> OrderStatus { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -129,7 +129,7 @@ namespace Order.Data
                     .HasConstraintName("order_service_opfk_1");
             });
 
-            modelBuilder.Entity<OrderService>(entity =>
+            modelBuilder.Entity<Entities.OrderService>(entity =>
             {
                 entity.ToTable("order_service");
 
